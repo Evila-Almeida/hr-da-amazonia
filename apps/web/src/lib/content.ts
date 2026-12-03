@@ -144,7 +144,7 @@ export const solutions: Detail[] = [
     image: "/fotos/frota-03.jpg",
     paragraphs: [
       "Nossos postos distribuídos em cidades estratégicas do Brasil e nossa política de frete seguro possibilitam um padrão de entrega diferenciado. Nossos prazos são definidos conforme a demanda do cliente, melhorando sempre o tempo de deslocamento com datas pré-agendadas para a carga chegar ao seu destino final.",
-      "Os sistemas de gerenciamento de risco Buonny e Quadeo garantem nossa entrega, possibilitando aos nossos parceiros, como a Swiss Re Corporate Solutions e a Golden Service, o monitoramento e rastreamento das cargas de nossos clientes.",
+      "Nosso gerenciamento de risco garante a entrega, possibilitando aos nossos parceiros, como a Swiss Re Corporate Solutions e a Golden Service, o monitoramento e rastreamento das cargas de nossos clientes.",
     ],
   },
 ];

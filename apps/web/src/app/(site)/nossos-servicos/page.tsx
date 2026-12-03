@@ -19,7 +19,7 @@ const flow = [
 ];
 
 const differentials = [
-  { Icon: ShieldCheck, title: "Gerenciamento de risco", text: "Monitoramento com Buonny e Quadeo e política de frete seguro em todas as operações." },
+  { Icon: ShieldCheck, title: "Gerenciamento de risco", text: "Monitoramento das cargas e política de frete seguro em todas as operações." },
   { Icon: CalendarClock, title: "Entrega programada", text: "Prazos pré-agendados conforme o nível de serviço contratado e a demanda do cliente." },
   { Icon: RadioTower, title: "Torre de Controle", text: "Acompanhamento de cada embarque, do carregamento à entrega, com atendimento dedicado." },
   { Icon: Container, title: "Frota própria", text: "Mais de 300 veículos rodoviários e balsas próprias para o trecho hidroviário." },

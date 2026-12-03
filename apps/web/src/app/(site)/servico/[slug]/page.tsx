@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { DetailPage } from "@/components/detail-page";
+import { ServicePage as ServiceDetail } from "@/components/service-page";
 import { services } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
@@ -19,5 +19,5 @@ export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const item = services.find((i) => i.slug === slug);
   if (!item) notFound();
-  return <DetailPage key={slug} item={item} siblings={services} base="/servico" eyebrow="Serviços" />;
+  return <ServiceDetail key={slug} item={item} siblings={services} />;
 }

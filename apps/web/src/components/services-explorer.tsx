@@ -2,81 +2,24 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import {
-  ArrowRight, ArrowUpRight, Boxes, Check, PackageCheck, Route, Ship, Truck, Warehouse, type LucideIcon,
+  ArrowRight, ArrowUpRight, Check,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type KeyboardEvent } from "react";
 import type { Detail } from "@/lib/content";
+import { techFor } from "@/lib/service-details";
 import { useReduced } from "./use-reduced";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-type Spec = { label: string; value: string };
-type Tech = { Icon: LucideIcon; code: string; tagline: string; specs: Spec[]; features: string[] };
-
-/* Ficha técnica de cada serviço (pelo slug). Os textos longos continuam em lib/content.ts. */
-const TECH: Record<string, Tech> = {
-  "armazenagem-de-mercadorias": {
-    Icon: Warehouse, code: "ARM", tagline: "Armazenagem de mercadorias com estoque posicionado próximo ao ponto de consumo e integrado à rede de transporte.",
-    specs: [
-      { label: "Centro de distribuição", value: "≈ 10.000 m² em Manaus" },
-      { label: "Capacidade", value: "5.000+ posições-pallet" },
-      { label: "Prazo de guarda", value: "Curto, médio e longo prazo" },
-      { label: "Segurança", value: "Monitoramento eletrônico" },
-    ],
-    features: ["Armazenagem verticalizada em porta-pallets", "Docas para carga e descarga", "Integração com as unidades da rede", "Vigilância noturna e segurança eletrônica"],
-  },
-  cabotagem: {
-    Icon: Ship, code: "CAB", tagline: "Navegação costeira de contêineres entre portos nacionais, com coleta e entrega porta a porta.",
-    specs: [
-      { label: "Modal principal", value: "Aquaviário (cabotagem)" },
-      { label: "Unidade de carga", value: "Contêiner" },
-      { label: "Pontas", value: "Coleta e entrega rodoviária" },
-      { label: "Escopo", value: "Porta a porta" },
-    ],
-    features: ["Menor custo unitário por tonelada", "Menor índice de avarias e sinistros", "Menor consumo de combustível e emissões", "Redução da exposição a riscos rodoviários"],
-  },
-  "cargas-fracionadas": {
-    Icon: Boxes, code: "LTL", tagline: "Consolidação de cargas de múltiplos embarcadores em um mesmo veículo, com rateio do frete.",
-    specs: [
-      { label: "Modalidade", value: "LTL (carga fracionada)" },
-      { label: "Eixo principal", value: "Sudeste → Norte" },
-      { label: "Perfil de carga", value: "Volumes abaixo da lotação" },
-      { label: "Frete", value: "Compartilhado" },
-    ],
-    features: ["Consolidação em centros de distribuição", "Custo proporcional ao volume embarcado", "Abastecimento contínuo da Região Norte", "Redespacho para outras localidades"],
-  },
-  "cargas-fechadas": {
-    Icon: Truck, code: "FTL", tagline: "Veículo ou contêiner dedicado, com lotação completa e exclusiva para um único embarcador.",
-    specs: [
-      { label: "Modalidade", value: "FTL (lotação)" },
-      { label: "Equipamentos", value: "Baú, aberta, sider, rodotrem" },
-      { label: "Frota", value: "300+ veículos" },
-      { label: "Exclusividade", value: "Um embarcador por viagem" },
-    ],
-    features: ["Carregamento direto, sem transbordo", "Menor manuseio e risco de avaria", "Transporte em contêiner ou carreta", "Gerenciamento de risco em toda a rota"],
-  },
-  "transporte-multimodal": {
-    Icon: Route, code: "OTM", tagline: "Integração dos modais rodoviário, fluvial e marítimo sob uma única gestão, da origem ao destino.",
-    specs: [
-      { label: "Modais", value: "Rodoviário · fluvial · marítimo" },
-      { label: "Experiência", value: "20+ anos em rodo-fluvial" },
-      { label: "Frota fluvial", value: "Balsas próprias" },
-      { label: "Gestão", value: "Contrato e responsável únicos" },
-    ],
-    features: ["Coleta, armazenagem e distribuição", "Transbordo entre modais controlado", "Transporte interestadual e intermunicipal", "Redespacho para todo o Brasil"],
-  },
-};
-
-const FALLBACK: Tech = { Icon: PackageCheck, code: "HR", tagline: "", specs: [], features: [] };
 
 export function ServicesExplorer({ services }: { services: Detail[] }) {
   const reduce = useReduced();
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const item = services[active];
-  const tech = TECH[item.slug] ?? FALLBACK;
+  const tech = techFor(item.slug);
 
   // setas do teclado navegam entre os serviços (padrão de abas)
   const onKey = (e: KeyboardEvent) => {
@@ -92,7 +35,7 @@ export function ServicesExplorer({ services }: { services: Detail[] }) {
     <div className="grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
       <div role="tablist" aria-label="Serviços" aria-orientation="vertical" onKeyDown={onKey} className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-2 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">
         {services.map((s, i) => {
-          const t = TECH[s.slug] ?? FALLBACK;
+          const t = techFor(s.slug);
           const on = i === active;
           return (
             <button
