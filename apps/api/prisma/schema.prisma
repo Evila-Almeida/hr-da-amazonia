@@ -13,7 +13,6 @@ datasource db {
 enum Role {
   admin
   marketing
-  operacao
   colaborador
 }
 
@@ -172,6 +171,16 @@ model SiteItem {
 }
 
 // Contatos, redes sociais e unidades mostrados no site. Uma única linha (id 1).
+// Página "Empresas parceiras" (um único registro, id 1): visibilidade, textos e até 5 parceiros
+model SitePartners {
+  id        Int      @id
+  data      Json
+  updatedBy String   @map("updated_by")
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("site_partners")
+}
+
 model SiteSettings {
   id        Int      @id
   data      Json

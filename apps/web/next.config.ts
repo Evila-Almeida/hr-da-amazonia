@@ -43,7 +43,21 @@ const nextConfig: NextConfig = {
   },
   // Mantém os endereços antigos do WordPress funcionando
   async redirects() {
-    return [{ source: "/testimonials/:slug", destination: "/#depoimentos", permanent: false }];
+    return [
+      { source: "/testimonials/:slug", destination: "/#depoimentos", permanent: false },
+      // a página da Eficácia foi retirada do site
+      { source: "/eficacia", destination: "/", permanent: true },
+      // a página Ambiental virou "Empresas parceiras"
+      { source: "/ambiental", destination: "/empresas-parceiras", permanent: true },
+      // o HR NEWS foi retirado do site
+      { source: "/hr-news", destination: "/", permanent: true },
+      { source: "/noticias/:slug", destination: "/", permanent: true },
+      // cargas e frota saíram do portal do colaborador
+      { source: "/portal/cargas/:path*", destination: "/portal", permanent: false },
+      { source: "/portal/frota", destination: "/portal", permanent: false },
+      // a consulta de cargas passou para o portal de rastreamento
+      { source: "/rastreamento", destination: "https://portal.hr.log.br/portal/login", permanent: false },
+    ];
   },
 };
 

@@ -58,20 +58,18 @@ function Statement({ text, barColor }: { text: string; barColor: string }) {
   );
 }
 
-/** Missão e Visão lado a lado; os Valores logo abaixo. Os três numerados, sem fotos. */
+/** Missão e Visão lado a lado; os Valores logo abaixo. Os três numerados, na mesma cor, sem fotos. */
 export function Principles({ mission, vision, values }: Props) {
   const reduce = useReduced();
   return (
     <section aria-labelledby="principios" className="wrap py-24">
       <motion.div className="max-w-3xl" initial={reduce ? false : { opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: EASE }}>
-        <p className="eyebrow text-brand-deep">O que nos move</p>
-        <h2 id="principios" className="display mt-4 text-4xl sm:text-6xl">O que guia a <span translate="no" className="notranslate">HR da Amazônia</span></h2>
-      </motion.div>
+        <h2 id="principios" className="display text-5xl sm:text-7xl">O que nos <span className="text-brand">move</span></h2>      </motion.div>
 
       <div className="mt-12 grid gap-5 lg:grid-cols-2">
-        <Card n="01" dark={false} className="border border-ink/10 bg-white text-ink">
-          <Heading Icon={Target} title="Missão" hint="Por que existimos" tone={{ badge: "bg-brand text-white", hint: "text-brand-deep" }} />
-          <Statement text={mission} barColor="bg-brand" />
+        <Card n="01" dark className="bg-night text-white">
+          <Heading Icon={Target} title="Missão" hint="Por que existimos" tone={{ badge: "bg-leaf text-night", hint: "text-leaf" }} />
+          <Statement text={mission} barColor="bg-leaf" />
         </Card>
         <Card n="02" dark delay={0.08} className="bg-night text-white">
           <Heading Icon={Eye} title="Visão" hint="Aonde queremos chegar" tone={{ badge: "bg-leaf text-night", hint: "text-leaf" }} />
@@ -79,8 +77,8 @@ export function Principles({ mission, vision, values }: Props) {
         </Card>
       </div>
 
-      <Card n="03" dark className="mt-5 grid gap-10 bg-brand-deep text-white lg:grid-cols-[1fr_2fr]">
-        <Heading Icon={HeartHandshake} title="Valores" hint="Como trabalhamos" tone={{ badge: "bg-white text-brand-deep", hint: "text-leaf" }} />
+      <Card n="03" dark className="mt-5 grid gap-10 bg-night text-white lg:grid-cols-[1fr_2fr]">
+        <Heading Icon={HeartHandshake} title="Valores" hint="Como trabalhamos" tone={{ badge: "bg-leaf text-night", hint: "text-leaf" }} />
         <motion.ol variants={{ show: { transition: { staggerChildren: 0.05 } } }} className="relative grid gap-3 sm:grid-cols-2">
           {values.map((value, i) => (
             <motion.li

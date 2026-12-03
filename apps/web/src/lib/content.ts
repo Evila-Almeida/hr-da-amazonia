@@ -6,8 +6,14 @@ export const company = {
   tagline: "Soluções Logísticas",
 } as const;
 
+/** Portal de rastreamento de cargas (sistema externo). */
+export const trackingPortalUrl = "https://portal.hr.log.br/portal/login";
+
 export type NavLink = { label: string; href: string; external?: boolean };
 export type NavItem = NavLink | { label: string; children: NavLink[] };
+
+/** Página que o marketing pode ocultar pelo portal (some do menu enquanto estiver oculta). */
+export const PARTNERS_HREF = "/empresas-parceiras";
 
 export const nav: NavItem[] = [
   { label: "Início", href: "/" },
@@ -18,8 +24,7 @@ export const nav: NavItem[] = [
       { label: "Onde Estamos", href: "/onde-estamos" },
       { label: "HR Armazéns Gerais", href: "/hr-da-amazonia" },
       { label: "Nossa Frota", href: "/nossa-frota" },
-      { label: "Eficácia", href: "/eficacia" },
-      { label: "Ambiental", href: "/ambiental" },
+      { label: "Empresas parceiras", href: PARTNERS_HREF },
     ],
   },
   {
@@ -30,7 +35,6 @@ export const nav: NavItem[] = [
       { label: "Cabotagem", href: "/servico/cabotagem" },
       { label: "Cargas Fracionadas", href: "/servico/cargas-fracionadas" },
       { label: "Cargas Fechadas", href: "/servico/cargas-fechadas" },
-      { label: "Cargas de Produtos Perigosos", href: "/servico/cargas-de-produtos-perigosos" },
       { label: "Transporte Multimodal", href: "/servico/transporte-multimodal" },
     ],
   },
@@ -38,11 +42,16 @@ export const nav: NavItem[] = [
     label: "Contato",
     children: [
       { label: "Fale Conosco", href: "/fale-conosco" },
-      { label: "Acompanhe sua carga", href: "/rastreamento" },
-      { label: "HR NEWS", href: "/hr-news" },
+      { label: "Acompanhe sua carga", href: trackingPortalUrl },
     ],
   },
 ];
+
+/** Menu do site, sem a página de parceiros quando ela está oculta. */
+export function siteNav(showPartners: boolean): NavItem[] {
+  if (showPartners) return nav;
+  return nav.map((item) => ("children" in item ? { ...item, children: item.children.filter((c) => c.href !== PARTNERS_HREF) } : item));
+}
 
 export type Detail = {
   slug: string;
@@ -57,7 +66,7 @@ export const services: Detail[] = [
   {
     slug: "armazenagem-de-mercadorias",
     title: "Armazenagem de Mercadorias",
-    short: "Estoque mais perto do cliente, com qualidade e segurança.",
+    short: "Armazenagem de curto, médio e longo prazo, com estoque posicionado próximo ao ponto de consumo.",
     image: "/fotos/armazem-03.jpg",
     paragraphs: [
       "Este serviço é oferecido a todos os nossos clientes em nosso maior Centro de Distribuição, situado na cidade de Manaus, associado às nossas unidades logísticas espalhadas em todo o país.",
@@ -67,7 +76,7 @@ export const services: Detail[] = [
   {
     slug: "cabotagem",
     title: "Cabotagem",
-    short: "Contêineres pelos portos, com segurança até o destino final.",
+    short: "Transporte de contêineres por via marítima entre portos nacionais, com coleta e entrega porta a porta.",
     image: "/fotos/sede-01.jpg",
     paragraphs: [
       "O serviço de CABOTAGEM é oferecido por meio do transporte de contêineres no âmbito portuário. Coletamos as mercadorias e as entregamos com SEGURANÇA e QUALIDADE no seu destino final.",
@@ -88,7 +97,7 @@ export const services: Detail[] = [
   {
     slug: "cargas-fracionadas",
     title: "Cargas Fracionadas",
-    short: "Transporte compartilhado, com foco no eixo sudeste-norte.",
+    short: "Consolidação de cargas de diversos embarcadores, com foco no eixo Sudeste–Norte.",
     image: "/fotos/armazem-02.jpg",
     paragraphs: [
       "Nesse tipo de serviço o cliente contrata o transporte de produtos compartilhados com outros tipos de produtos e clientes. Este serviço é ideal para ocasiões nas quais a quantidade de produtos transportados não seja suficiente para atingir a contratação dos serviços de transporte de carga tipo lotação.",
@@ -98,43 +107,20 @@ export const services: Detail[] = [
   {
     slug: "cargas-fechadas",
     title: "Cargas Fechadas",
-    short: "Lotação completa e exclusiva para a sua carga.",
+    short: "Veículo ou contêiner dedicado, com lotação completa e exclusiva para um único embarcador.",
     image: "/fotos/frota-02.jpg",
     paragraphs: [
       "Nessa modalidade de serviço o cliente contrata o transporte de carga em contêiner, carreta aberta ou baú, ou ainda rodotrem, com a lotação completa e exclusiva.",
     ],
   },
   {
-    slug: "cargas-de-produtos-perigosos",
-    title: "Cargas de Produtos Perigosos",
-    short: "Dentro das normas e leis vigentes, com as licenças ambientais.",
-    image: "/fotos/frota-01.jpg",
-    paragraphs: [
-      "Transportamos produtos que obedecem à classificação de perigosos em obediência às normas e leis vigentes no Brasil, incluindo as licenças ambientais.",
-      "Temos ampla experiência no transporte e armazenamento de produtos como carboreto, tintas e catalisadores, entre vários outros.",
-    ],
-    bullets: {
-      title: "Licenças e certificações",
-      items: [
-        "PF (Polícia Federal) — Transporte de Químicos e Controlados (CRC/CLF)",
-        "IBAMA — Certificado de Regularidade",
-        "IPAAM — Licença de Instalação e Operação",
-        "SEMMAS (Secretaria de Meio Ambiente) — PIA e CRC",
-        "ANTT — Cadastro Geral e OTM",
-        "SEFAZ — Fiel Depositário",
-        "ISO 9001/2015 (Tramitação) e SASSMAQ (Tramitação)",
-        "AVCB (Corpo de Bombeiros)",
-      ],
-    },
-  },
-  {
     slug: "transporte-multimodal",
     title: "Transporte Multimodal",
-    short: "Rodoviário, fluvial e ferroviário combinados até o destino.",
+    short: "Integração dos modais rodoviário, fluvial e marítimo sob uma única gestão até o destino.",
     image: "/fotos/sede-03.jpg",
     paragraphs: [
       "Com 20 anos de experiência nessa solução, buscamos cada vez mais aprimorar nossos métodos para satisfação dos nossos clientes, tornando o nosso principal foco de serviço.",
-      "O Transporte Multimodal se dá quando é exigida para o transporte do bem mais de uma modalidade de tráfego até o destino, combinando trechos rodoviários, fluviais e ferroviários. No rodo-fluvial, por exemplo, a carga viaja pela estrada e também via balsa ou navio, dependendo da localidade.",
+      "O Transporte Multimodal se dá quando é exigida para o transporte do bem mais de uma modalidade de tráfego até o destino, combinando trechos rodoviários, fluviais e marítimos. No rodo-fluvial, por exemplo, a carga viaja pela estrada e também via balsa ou navio, dependendo da localidade.",
       "Além do transporte interestadual e intermunicipal, de acordo com a sua necessidade realizamos trabalho de coleta, armazenagem e distribuição das cargas transportadas, inclusive redespachando para outras localidades brasileiras.",
     ],
   },
@@ -142,18 +128,9 @@ export const services: Detail[] = [
 
 export const solutions: Detail[] = [
   {
-    slug: "cargas-perigosas",
-    title: "Cargas Perigosas",
-    short: "Transporte de cargas químicas e substâncias controladas, com segurança também para alimentos, medicamentos e outros produtos de alto valor agregado.",
-    image: "/fotos/frota-01.jpg",
-    paragraphs: [
-      "Atuamos no transporte de cargas químicas, garantindo a segurança na logística de transportes de substâncias e produtos de alto valor agregado que necessitem de cuidados especiais, desde o armazenamento à embalagem.",
-    ],
-  },
-  {
     slug: "armazens-gerais",
     title: "Armazéns Gerais",
-    short: "Centro de Distribuição e Armazenamento com aproximadamente 10.000 m² e dezenas de docas para carga e descarga.",
+    short: "Centro de Distribuição com cerca de 10.000 m² de área de armazenagem, dezenas de docas de carga e descarga e posições-pallet verticalizadas.",
     image: "/fotos/armazem-01.jpg",
     paragraphs: [
       "Nosso Centro de Distribuição e Armazenamento conta com uma infraestrutura de aproximadamente 10.000 m², com dezenas de docas para carga e descarga e área de armazenagem com milhares de posições “pallets” verticalizadas.",
@@ -163,7 +140,7 @@ export const solutions: Detail[] = [
   {
     slug: "entrega-programada",
     title: "Entrega Programada",
-    short: "Postos em cidades estratégicas e política de frete seguro: prazos definidos conforme a demanda do cliente.",
+    short: "Malha de unidades em cidades estratégicas, gerenciamento de risco e prazos de entrega pré-agendados conforme o nível de serviço contratado.",
     image: "/fotos/frota-03.jpg",
     paragraphs: [
       "Nossos postos distribuídos em cidades estratégicas do Brasil e nossa política de frete seguro possibilitam um padrão de entrega diferenciado. Nossos prazos são definidos conforme a demanda do cliente, melhorando sempre o tempo de deslocamento com datas pré-agendadas para a carga chegar ao seu destino final.",

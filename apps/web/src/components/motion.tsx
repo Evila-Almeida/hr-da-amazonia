@@ -124,10 +124,12 @@ export function Counter({ value, prefix = "", suffix = "", plain = false }: { va
     const c = animate(start, value, { duration: reduce ? 0 : 2.4, ease: EASE, onUpdate: (v) => setN(Math.round(v)) });
     return () => c.stop();
   }, [inView, value, start, reduce]);
-  const format = (v: number) => `${prefix}${plain ? v : v.toLocaleString("pt-BR")}${suffix}`;
+  const number = (v: number) => `${prefix}${plain ? v : v.toLocaleString("pt-BR")}`;
+  const format = (v: number) => `${number(v)}${suffix}`;
   return (
-    <span ref={ref} className="tabular-nums">
-      <span aria-hidden>{format(n)}</span>
+    <span ref={ref} className="whitespace-nowrap tabular-nums">
+      {/* unidade (ex.: " m²") menor, para o número caber numa linha só */}
+      <span aria-hidden>{number(n)}{suffix && <span className="text-[0.6em]">{suffix}</span>}</span>
       <span className="sr-only">{format(value)}</span>
     </span>
   );

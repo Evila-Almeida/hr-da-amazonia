@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   // base para transformar canonical e imagens em endereços completos
   metadataBase: new URL(siteUrl()),
   title: { default: "HR da Amazônia — Soluções Logísticas", template: "%s | HR da Amazônia" },
-  description: "Operadora logística da Amazônia Ocidental desde 1997: transporte rodo-fluvial, cabotagem, armazenagem e cargas perigosas para todo o Brasil.",
+  description: "Operadora logística da Amazônia Ocidental desde 1997: transporte rodo-fluvial, cabotagem, armazenagem e transporte multimodal para todo o Brasil.",
 };
 
 export const viewport: Viewport = { themeColor: "#06170c" };

@@ -8,11 +8,14 @@ export const areas = {
   imagens: { label: "Imagens", hint: "Enviar, descrever e apagar fotos do acervo", group: "Conteúdo do site" },
   partes: { label: "Partes do site", hint: "Fotos do topo, depoimentos, clientes e galerias", group: "Conteúdo do site" },
   textos: { label: "Textos e números", hint: "Apresentação, missão, visão, valores, números, cidades e frase", group: "Conteúdo do site" },
-  contatos: { label: "Contatos e redes", hint: "Telefones, WhatsApp, redes, unidades e link do rastreamento antigo", group: "Conteúdo do site" },
+  contatos: { label: "Contatos e redes", hint: "Telefones, WhatsApp, redes e unidades", group: "Conteúdo do site" },
 } as const;
 
 export type Area = keyof typeof areas;
 export const areaKeys = Object.keys(areas) as Area[];
+/** Áreas cujas telas saíram do portal: não aparecem mais na tela de permissões. */
+export const retiredAreas: readonly Area[] = ["cargas", "frota", "noticias"];
+export const activeAreaKeys = areaKeys.filter((a) => !retiredAreas.includes(a));
 export const isArea = (value: unknown): value is Area => typeof value === "string" && Object.hasOwn(areas, value);
 
 /** O administrador pode tudo, sempre. Usuários, atividades e permissões são só dele e não podem ser repassados. */
@@ -24,7 +27,6 @@ export type RoleAreas = Record<ManagedRole, Area[]>;
 /** Valem até o administrador salvar outra escolha. */
 export const defaultRoleAreas: RoleAreas = {
   marketing: ["noticias", "imagens", "partes", "textos", "contatos"],
-  operacao: ["cargas", "frota"],
   colaborador: [],
 };
 

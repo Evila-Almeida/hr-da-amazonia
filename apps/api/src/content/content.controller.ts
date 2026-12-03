@@ -5,6 +5,7 @@ import { Areas, Auth, Client, Public, type AuthContext, type ClientInfo } from "
 import { fail } from "../common/errors.js";
 import { ContentService, MAX_IMAGE_BYTES } from "./content.service.js";
 import { AltDto, MoveDto, PostDto, SettingsDto, SiteItemDto } from "./dto.js";
+import { PartnersService } from "./partners.service.js";
 import { SettingsService } from "./settings.service.js";
 import { SiteService } from "./site.service.js";
 import { TextsService } from "./texts.service.js";
@@ -150,11 +151,28 @@ export class TextsController {
   }
 }
 
+/** Página de empresas parceiras: quem edita as partes do site também cuida dela. */
+@Areas("partes")
+@Controller("content/partners")
+export class PartnersController {
+  constructor(private readonly service: PartnersService) {}
+
+  @Get()
+  read() {
+    return this.service.get();
+  }
+
+  @Put()
+  save(@Auth() auth: AuthContext, @Body() body: SettingsDto, @Client() client: ClientInfo) {
+    return this.service.save(auth, body.data, body.version ?? null, client);
+  }
+}
+
 /** Leitura pública (o site mostra apenas o que está publicado). */
 @Public()
 @Controller("public")
 export class PublicContentController {
-  constructor(private readonly service: ContentService, private readonly siteService: SiteService, private readonly settingsService: SettingsService, private readonly textsService: TextsService) {}
+  constructor(private readonly service: ContentService, private readonly siteService: SiteService, private readonly settingsService: SettingsService, private readonly textsService: TextsService, private readonly partnersService: PartnersService) {}
 
   @Get("texts")
   async texts() {
@@ -164,6 +182,11 @@ export class PublicContentController {
   @Get("settings")
   async settings() {
     return (await this.settingsService.get()).data;
+  }
+
+  @Get("partners")
+  partners() {
+    return this.partnersService.publicData();
   }
 
   @Get("site")

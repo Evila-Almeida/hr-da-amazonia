@@ -2,14 +2,14 @@
 
 import { Check, Lock } from "lucide-react";
 import { startTransition, useActionState, useState, type FormEvent } from "react";
-import { areaKeys, areas, cleanAreas, defaultRoleAreas, managedRoles, roleLabels, type Area, type ManagedRole, type Role, type RoleAreas } from "@hr/shared";
+import { activeAreaKeys, areaKeys, areas, cleanAreas, defaultRoleAreas, managedRoles, roleLabels, type Area, type ManagedRole, type Role, type RoleAreas } from "@hr/shared";
 import { savePermissions } from "@/lib/auth/permission-actions";
 import type { FormState } from "@/lib/auth/shared";
 import { Notice } from "../auth/fields";
 import { actionsFor, menuFor } from "./menu";
 
 const empty: FormState = {};
-const groups = [...new Set(areaKeys.map((k) => areas[k].group))];
+const groups = [...new Set(activeAreaKeys.map((k) => areas[k].group))];
 
 /** Mostra o menu e os atalhos exatamente como o perfil escolhido vai ver, já com o que ainda não foi salvo. */
 function Preview({ role, granted }: { role: Role; granted: Area[] }) {
@@ -82,7 +82,7 @@ export function PermissionsEditor({ initial, initialSeen = "marketing" }: { init
             <fieldset key={group}>
               <legend className="inline-block bg-night px-3 py-1 text-xs font-bold uppercase tracking-widest text-white">{group}</legend>
               <ul className="mt-2 divide-y divide-ink/10">
-                {areaKeys.filter((k) => areas[k].group === group).map((area) => (
+                {activeAreaKeys.filter((k) => areas[k].group === group).map((area) => (
                   <li key={area} className="grid items-center gap-3 py-3 lg:grid-cols-[minmax(0,1fr)_27rem]">
                     <div>
                       <p className="font-bold">{areas[area].label}</p>

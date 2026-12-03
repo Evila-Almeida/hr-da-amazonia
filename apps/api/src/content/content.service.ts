@@ -6,6 +6,7 @@ import { fail } from "../common/errors.js";
 import { Prisma, type Media, type Post } from "../generated/prisma/client.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import type { PostDto } from "./dto.js";
+import { PartnersService } from "./partners.service.js";
 
 export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 
@@ -36,7 +37,7 @@ const mediaColumns = { id: true, filename: true, mimeType: true, size: true, wid
 
 @Injectable()
 export class ContentService {
-  constructor(private readonly prisma: PrismaService, private readonly audit: AuditService) {}
+  constructor(private readonly prisma: PrismaService, private readonly audit: AuditService, private readonly partners: PartnersService) {}
 
   /* ───────── imagens ───────── */
 
@@ -67,6 +68,7 @@ export class ContentService {
     if (!media) throw fail(404, "Imagem não encontrada.");
     const inUse = await this.prisma.siteItem.findFirst({ where: { mediaId: id }, select: { section: true } });
     if (inUse) throw fail(409, `Esta imagem está em uso em “${sectionDef(inUse.section).label}”. Troque ou remova o item antes de apagá-la.`);
+    if (await this.partners.usesMedia(id, false)) throw fail(409, "Esta imagem está em uso em “Empresas parceiras”. Troque ou remova a imagem lá antes de apagá-la.");
     await this.prisma.media.delete({ where: { id } });
     await this.audit.log(auth.user.email, "imagem_removida", client.ip, media.filename);
   }
@@ -161,6 +163,7 @@ export class ContentService {
   async publicMedia(id: string) {
     const used = await this.prisma.post.findFirst({ where: { coverId: id, status: "publicado" }, select: { id: true } });
     const shown = used ?? (await this.prisma.siteItem.findFirst({ where: { mediaId: id, visible: true }, select: { id: true } }));
-    return shown ? this.readMedia(id) : null;
+    // logos e fotos dos parceiros só ficam públicos com a página visível
+    return shown || (await this.partners.usesMedia(id, true)) ? this.readMedia(id) : null;
   }
 }

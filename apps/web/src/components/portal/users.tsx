@@ -100,7 +100,6 @@ function EmployeeRow({ employee, self }: { employee: Row; self: boolean }) {
             {self && <Badge tone="bg-leaf/40">Você</Badge>}
             {employee.role === "admin" && <Badge tone="bg-night text-white">Admin</Badge>}
             {employee.role === "marketing" && <Badge tone="bg-leaf text-night">Marketing</Badge>}
-            {employee.role === "operacao" && <Badge tone="bg-brand-deep text-white">Operação</Badge>}
             {!employee.active && <Badge tone="bg-ink/10 text-ink/60">Desativado</Badge>}
             {employee.active && employee.pending && <Badge tone={employee.expired ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-800"}>{employee.expired ? "Provisória expirada" : "Aguardando 1º acesso"}</Badge>}
             {employee.locked && <Badge tone="bg-red-100 text-red-700">Login bloqueado</Badge>}

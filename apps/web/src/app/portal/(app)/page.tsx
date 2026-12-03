@@ -1,9 +1,9 @@
 import Link from "next/link";
+import { trackingPortalUrl } from "@/lib/content";
 import { eventLabels, type Dashboard } from "@hr/shared";
 import { actionsFor } from "@/components/portal/menu";
 import { PageTitle } from "@/components/portal/ui";
 import { apiData, requireUser } from "@/lib/auth/session";
-import { getSettings } from "@/lib/settings";
 
 const TIME_ZONE = "America/Manaus";
 
@@ -14,7 +14,7 @@ type Shortcut = { label: string; href: string; external?: boolean };
 export default async function DashboardPage() {
   const { user, areas } = await requireUser();
   const actions = actionsFor(user.role, areas);
-  const [dashboard, settings] = await Promise.all([apiData<Dashboard>("/dashboard"), getSettings()]);
+  const dashboard = await apiData<Dashboard>("/dashboard");
 
   const now = new Date();
   const hour = Number(new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: TIME_ZONE }).format(now));
@@ -37,8 +37,7 @@ export default async function DashboardPage() {
     {
       title: "Rastreamento",
       items: [
-        { label: "Consultar uma carga", href: "/rastreamento" },
-        { label: "Sistema antigo (AMS)", href: settings.trackingUrl, external: true },
+        { label: "Consultar uma carga", href: trackingPortalUrl },
       ],
     },
     {
@@ -46,7 +45,6 @@ export default async function DashboardPage() {
       items: [
         { label: "Cotação Online", href: "/cotacao-online" },
         { label: "Unidades e contatos", href: "/onde-estamos" },
-        { label: "HR NEWS", href: "/hr-news" },
         { label: "Fale Conosco", href: "/fale-conosco" },
       ],
     },

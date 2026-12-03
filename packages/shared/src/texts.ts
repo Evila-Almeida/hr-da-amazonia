@@ -17,12 +17,12 @@ export const textLimits = { values: 8, stats: 4, cities: 12 };
 
 export const defaultTexts: SiteTexts = {
   about: [
-    "A melhor operadora de logística da Amazônia Ocidental, que trabalha com foco no transporte rodo-fluvial e cabotagem para todo o Brasil. Fundada em 1997, nossa empresa visa a excelência na prestação dos serviços e a melhoria contínua dos nossos processos.",
-    "Fundada em 1997, a H&R da Amazônia conecta a Região Norte ao restante do Brasil por meio de operações rodoviárias, rodo-fluviais e de cabotagem. Atuamos com base em uma logística ecoeficiente, que alia segurança no manuseio das cargas, valorização dos nossos colaboradores e respeito ao meio ambiente amazônico.",
-    "Nossa matriz está localizada em Manaus. Contamos com uma estrutura própria de mais de 42.000 m², entre armazéns e pátios de operações, a partir da qual atendemos indústrias e empresas comerciais em todas as regiões do Brasil.",
-    "Temos Unidades de Distribuição em Belém (PA), Boa Vista (RR), Codó (MA), Goiânia (GO) e Guarulhos (SP), que atuam como entrepostos para todas as regiões do Brasil e países da América Latina, como Guiana Inglesa, Guiana Francesa e Venezuela.",
+    "Operadora logística da Amazônia Ocidental especializada em transporte rodo-fluvial e cabotagem, com atendimento a todo o território nacional. Desde 1997, orientamos a operação pela excelência na prestação de serviços e pela melhoria contínua dos processos.",
+    "Fundada em 1997, a H&R da Amazônia integra a Região Norte às demais regiões do país por meio de operações rodoviárias, rodo-fluviais e de cabotagem. Nosso modelo de logística ecoeficiente combina segurança no manuseio das cargas, desenvolvimento das equipes e redução de impacto sobre o ecossistema amazônico.",
+    "A matriz, em Manaus, dispõe de estrutura própria com mais de 42.000 m² entre armazéns e pátios de operação, a partir da qual atendemos indústrias e empresas comerciais em todas as regiões do Brasil.",
+    "Unidades de distribuição em Belém (PA), Codó (MA), Goiânia (GO) e Guarulhos (SP) e pontos de apoio em Boa Vista (RR), Fortaleza (CE), Santa Catarina e Porto Velho (RO) operam como entrepostos para todo o Brasil e para países da América Latina, como Guiana, Guiana Francesa e Venezuela.",
   ],
-  mission: "Fazer do ato de Transportar uma experiência agradável, que gere bons resultados aos clientes, sócios e colaboradores, aliando conhecimento, confiança, agilidade e tecnologia.",
+  mission: "Entregar soluções logísticas efetivas e inovadoras ao mercado, focada na excelência em cada operação.",
   vision: "Ser referência nacional na multimodalidade logística, aliando tecnologia e pessoas.",
   values: ["Clareza", "DNA Próprio", "Parceria", "Família", "Fé", "Engajamento"],
   stats: [
@@ -31,7 +31,7 @@ export const defaultTexts: SiteTexts = {
     { value: 300, prefix: "+", suffix: "", label: "veículos na frota", plain: false },
     { value: 5000, prefix: "+", suffix: "", label: "posições pallet verticalizadas", plain: false },
   ],
-  cities: ["Manaus", "Belém", "Boa Vista", "Codó", "Goiânia", "Guarulhos", "Porto Velho", "Fortaleza"],
+  cities: ["Manaus", "Belém", "Boa Vista", "Codó", "Goiânia", "Guarulhos", "Porto Velho", "Fortaleza", "Santa Catarina"],
   quote: { text: "As metas indicam aquilo que uma unidade de negócios deseja alcançar; estratégia é um plano de como chegar lá.", author: "Philip Kotler" },
 };
 

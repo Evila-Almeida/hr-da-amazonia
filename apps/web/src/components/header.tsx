@@ -7,7 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { socialNetworks, type SiteSettings } from "@hr/shared";
-import { company, nav, type NavLink } from "@/lib/content";
+import { company, trackingPortalUrl, type NavItem, type NavLink } from "@/lib/content";
 import { BrandIcon } from "./icons";
 import { Magnetic } from "./motion";
 import { Translate } from "./translate";
@@ -20,7 +20,7 @@ function Anchor({ link, className, children, onClick }: { link: NavLink; classNa
   );
 }
 
-export function Header({ settings }: { settings: SiteSettings }) {
+export function Header({ settings, nav }: { settings: SiteSettings; nav: NavItem[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState<string | null>(null);
   const [menu, setMenu] = useState(false);
@@ -50,7 +50,7 @@ export function Header({ settings }: { settings: SiteSettings }) {
     };
   }, [menu]);
 
-  const isActive = (item: (typeof nav)[number]) =>
+  const isActive = (item: NavItem) =>
     "href" in item ? item.href === pathname : item.children.some((c) => c.href === pathname);
 
   return (
@@ -74,9 +74,9 @@ export function Header({ settings }: { settings: SiteSettings }) {
               </a>
             </div>
             <div className="flex items-center gap-5">
-              <Link href="/rastreamento" className="hidden items-center gap-1.5 font-bold hover:text-leaf sm:flex">
+              <a href={trackingPortalUrl} className="hidden items-center gap-1.5 font-bold hover:text-leaf sm:flex">
                 <PackageSearch className="size-3.5" aria-hidden /> Acompanhe sua carga
-              </Link>
+              </a>
               {/* <a>: recarrega a página, e o script do tradutor não acompanha até o login */}
               <a href="/login" className="hidden items-center gap-1.5 font-bold hover:text-leaf sm:flex">
                 <Lock className="size-3.5" aria-hidden /> Área do Colaborador

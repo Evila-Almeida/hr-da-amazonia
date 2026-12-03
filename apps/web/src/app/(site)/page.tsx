@@ -1,10 +1,11 @@
 import { Hero } from "@/components/hero";
 import { Licenses } from "@/components/compliance";
-import { TiaMirica } from "@/components/licenses";
+import { Barges } from "@/components/licenses";
 import { Marquee, ParallaxImage, Reveal, SplitText } from "@/components/motion";
 import { NetworkMap } from "@/components/network-map";
+import { networkUnits } from "@/lib/network";
 import { Principles } from "@/components/principles";
-import { Clients, Quote, ScrollText, Solutions, Stats } from "@/components/sections";
+import { Clients, Quote, ScrollText, Stats } from "@/components/sections";
 import { ServicesRail } from "@/components/services-rail";
 import { Testimonials } from "@/components/testimonials";
 import { Button } from "@/components/ui";
@@ -13,7 +14,7 @@ import { getSettings } from "@/lib/settings";
 import { getSiteContent } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({ path: "/", description: "Operadora logística da Amazônia Ocidental desde 1997: transporte rodo-fluvial, cabotagem, armazenagem e cargas perigosas para todo o Brasil." });
+export const metadata = pageMeta({ path: "/", description: "Operadora logística da Amazônia Ocidental desde 1997: transporte rodo-fluvial, cabotagem, armazenagem e transporte multimodal para todo o Brasil." });
 
 // o marketing edita partes desta página pelo portal
 export const dynamic = "force-dynamic";
@@ -31,7 +32,6 @@ export default async function Home() {
           </span>
         ))}
       </Marquee>
-      <Solutions />
 
       <section className="wrap grid items-center gap-14 py-16 lg:grid-cols-2">
         <div className="relative pb-16 pr-10">
@@ -50,7 +50,7 @@ export default async function Home() {
 
       <Stats stats={texts.stats} />
       <ServicesRail />
-      <TiaMirica />
+      <Barges />
       <Principles mission={texts.mission} vision={texts.vision} values={texts.values} />
       <Licenses />
 
@@ -61,10 +61,11 @@ export default async function Home() {
             <SplitText text="Estamos aqui!" className="display mt-4 text-5xl sm:text-7xl" />
             <Reveal delay={0.2}>
               <p className="mt-6 text-lg text-white/75">{texts.about[3]}</p>
+              <p className="mt-4 text-sm text-white/60">Selecione uma unidade para ver a localização no mapa.</p>
               <div className="mt-9"><Button href="/onde-estamos" variant="leaf">Ver endereços</Button></div>
             </Reveal>
           </div>
-          <NetworkMap />
+          <NetworkMap units={networkUnits(settings.branches)} />
         </div>
       </section>
 

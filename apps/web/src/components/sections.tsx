@@ -56,7 +56,7 @@ export function Stats({ stats }: { stats: SiteTexts["stats"] }) {
           <Reveal key={`${i}-${s.label}`} from="zoom" delay={i * 0.12} className="group relative flex flex-1 flex-col-reverse justify-end overflow-hidden bg-brand-deep p-8 text-white">
             <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-night transition-transform duration-500 group-hover:scale-y-100" />
             <dt className="relative mt-2 text-sm font-semibold text-white/75">{s.label}</dt>
-            <dd className="relative font-display text-5xl font-extrabold tracking-tight xl:text-6xl"><Counter {...s} /></dd>
+            <dd className="relative whitespace-nowrap font-display text-5xl font-extrabold tracking-tight sm:text-[2.75rem] lg:text-[clamp(2rem,3.2vw,3.75rem)]"><Counter {...s} /></dd>
           </Reveal>
         ))}
       </dl>

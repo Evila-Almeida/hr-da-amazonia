@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, type Variants } from "motion/react";
-import { Award, Check, FlaskConical, Leaf, Medal, RadioTower, Shield, ShieldCheck, ShieldHalf, Trees, type LucideIcon } from "lucide-react";
+import { Award, Check, FlaskConical, Hourglass, Leaf, Medal, RadioTower, Shield, ShieldCheck, ShieldHalf, Trees, type LucideIcon } from "lucide-react";
 import type { PointerEvent } from "react";
 import { SplitText } from "./motion";
 import { useReduced } from "./use-reduced";
@@ -17,7 +17,11 @@ const licenses: { short: string; name: string; tag: string; Icon: LucideIcon }[]
   { short: "Ipaam", name: "Instituto de Proteção Ambiental do Amazonas", tag: "Estadual", Icon: Trees },
 ];
 
-const isoSteps = ["Processos estruturados", "Implantação", "Certificação"];
+const isoSteps = [
+  { label: "Processos estruturados", done: true },
+  { label: "Implantação", done: true },
+  { label: "Certificação", done: false },
+];
 
 const grid: Variants = { show: { transition: { staggerChildren: 0.07 } } };
 const tile: Variants = {
@@ -71,7 +75,8 @@ function IsoCard() {
       <div className="relative flex items-start justify-between gap-6">
         <div>
           <p className="eyebrow text-brand-deep">Qualidade</p>
-          <h3 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Certificação ISO 9001</h3>
+          <h3 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">ISO 9001</h3>
+          <p className="mt-2 text-ink/70">Sistema de gestão da qualidade em processo de certificação.</p>
         </div>
         <motion.span
           className="grid size-14 shrink-0 place-items-center rounded-2xl bg-night text-leaf"
@@ -86,24 +91,25 @@ function IsoCard() {
         <span aria-hidden className="absolute left-[16.66%] right-[16.66%] top-4 h-1 rounded-full bg-ink/10" />
         <motion.span
           aria-hidden className="absolute left-[16.66%] top-4 h-1 rounded-full bg-brand"
-          initial={reduce ? false : { width: 0 }} whileInView={{ width: "66.66%" }} viewport={{ once: true }}
+          initial={reduce ? false : { width: 0 }} whileInView={{ width: "33.33%" }} viewport={{ once: true }}
           transition={{ duration: 1.1, ease: EASE, delay: 0.3 }}
         />
-        {isoSteps.map((label, i) => (
+        {isoSteps.map(({ label, done }, i) => (
           <li key={label} className="relative flex flex-col items-center text-center">
             <motion.span
-              className="grid size-9 place-items-center rounded-full border-4 border-white bg-brand text-white"
+              className={`grid size-9 place-items-center rounded-full border-4 border-white ${done ? "bg-brand text-white" : "bg-paper text-brand-deep ring-2 ring-brand/40"}`}
               initial={reduce ? false : { scale: 0.4, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }}
               transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.3 + i * 0.4 }}
             >
-              <Check className="size-4" strokeWidth={3} aria-hidden />
+              {done ? <Check className="size-4" strokeWidth={3} aria-hidden /> : <Hourglass className="size-4" strokeWidth={2.5} aria-hidden />}
             </motion.span>
             <span className="mt-3 text-xs font-bold sm:text-sm">{label}</span>
+            <span className="sr-only">{done ? "concluída" : "em trâmite"}</span>
           </li>
         ))}
       </ol>
       <p className="relative mt-8 inline-flex items-center gap-2 rounded-full bg-brand/10 px-4 py-2 text-sm font-extrabold text-brand-deep">
-        <ShieldCheck className="size-4" aria-hidden /> Empresa certificada
+        <Hourglass className="size-4" aria-hidden /> Certificação em trâmite
       </p>
     </motion.div>
   );
@@ -129,7 +135,7 @@ function TowerCard() {
         <h3 className="mt-3 flex items-center gap-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
           Torre de Controle <RadioTower className="size-8 text-leaf transition-transform duration-500 group-hover:rotate-12" aria-hidden />
         </h3>
-        <p className="mt-3 max-w-xs text-lg text-white/75">Atendimento diferenciado e acompanhamento de cada carga, do embarque à entrega.</p>
+        <p className="mt-3 max-w-xs text-lg text-white/75">Monitoramento contínuo das operações e rastreamento de cada carga, do embarque à entrega, com atendimento dedicado.</p>
       </div>
     </motion.div>
   );
@@ -147,8 +153,8 @@ export function Licenses() {
             className="mt-6 max-w-md text-lg text-ink/70"
             initial={reduce ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
           >
-            Operamos com as licenças dos principais órgãos de fiscalização — entre outras — para transportar e armazenar
-            cargas controladas, sensíveis e perigosas com total segurança jurídica.
+            Operação licenciada pelos principais órgãos de fiscalização e controle — entre outros — para o transporte e a
+            armazenagem de cargas controladas e sensíveis, com plena conformidade regulatória.
           </motion.p>
           <div className="mt-12"><Seal /></div>
         </div>

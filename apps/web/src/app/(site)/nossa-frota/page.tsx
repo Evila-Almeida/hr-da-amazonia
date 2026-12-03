@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Gallery } from "@/components/gallery";
-import { TiaMirica } from "@/components/licenses";
+import { Barges } from "@/components/licenses";
 import { Counter, Marquee, Reveal } from "@/components/motion";
 import { PageHero } from "@/components/page-hero";
 import { ScrollText } from "@/components/sections";
@@ -29,7 +29,7 @@ export default async function NossaFrota() {
           <span key={t} className="flex items-center gap-10 px-5 font-display text-3xl font-extrabold uppercase sm:text-5xl">{t}<span aria-hidden className="text-leaf">✦</span></span>
         ))}
       </Marquee>
-      <TiaMirica />
+      <Barges />
       <Gallery label="Frota da HR da Amazônia" images={site.galeria_frota} />
     </>
   );

@@ -60,7 +60,7 @@ test("permissões: o administrador não é editável e só áreas conhecidas pas
 });
 
 test("permissões: o padrão mantém o que cada perfil já fazia", () => {
-  assert.deepEqual(defaultRoleAreas.operacao, ["cargas", "frota"]);
+  assert.ok(!("operacao" in defaultRoleAreas));
   assert.deepEqual(defaultRoleAreas.colaborador, []);
   assert.ok(!defaultRoleAreas.marketing.includes("cargas"));
 });

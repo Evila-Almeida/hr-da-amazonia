@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useInView, useScroll, useTransform } from "mot
 import { ArrowDown, Pause, Play } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { trackingPortalUrl } from "@/lib/content";
 import type { SitePhoto } from "@/lib/site-types";
 import { EASE, SplitText } from "./motion";
 import { useReady } from "./providers";
@@ -70,7 +71,7 @@ export function Hero({ slides, welcome }: { slides: SitePhoto[]; welcome: string
           </motion.p>
           <motion.div {...enter(1)} className="mt-9 flex flex-wrap items-center gap-4">
             <Button href="/cotacao-online" variant="leaf" magnetic>Cotação Online</Button>
-            <Button href="/rastreamento" variant="outline">Acompanhe sua carga</Button>
+            <Button href={trackingPortalUrl} variant="outline">Acompanhe sua carga</Button>
           </motion.div>
 
           <div className="mt-14 flex items-end justify-between gap-4 pr-20 sm:gap-6">

@@ -45,7 +45,7 @@ export const defaultSettings: SiteSettings = {
     { label: "COMERCIAL", description: "Cotações e vendas", number: "(92) 99169-9339", message: "Olá! Vim pelo site e quero uma cotação." },
   ],
   social: [
-    { network: "facebook", url: "https://www.facebook.com/herdaamazonia" },
+    { network: "facebook", url: "https://www.facebook.com/profile.php?id=100063511541472" },
     { network: "instagram", url: "https://www.instagram.com/hrdaamazonia/" },
     { network: "linkedin", url: "https://www.linkedin.com/company/h-r-da-amaz-nia/posts/" },
   ],
@@ -55,7 +55,7 @@ export const defaultSettings: SiteSettings = {
     branch("Codó – MA", "comercial.codo@hr.log.br", "(99) 98112-9390", "(92) 99169-9339", "Av. Santos Dumont, 1831, Loja E – St. Teresinha, Posto FC IV", "65400-000"),
     branch("Goiânia – GO", "comercial.gyn@hr.log.br", "(62) 3991-8411", "(92) 99479-9257", "Avenida João Leite, 2341, Santa Genoveva", "74670-040"),
     branch("Guarulhos – SP", "comercial.gru@hr.log.br", "(11) 2303-0636", "(92) 99146-0094", "Rua João Ranieri, 797 – Bonsucesso", "07177-120"),
-    branch("Pontos de Apoio", "comercial@hr.log.br", "(92) 3615-1516", "(92) 99169-9339", "", "", "Boa Vista/RR, Porto Velho/RO, Fortaleza/CE"),
+    branch("Pontos de Apoio", "comercial@hr.log.br", "(92) 3615-1516", "(92) 99169-9339", "", "", "Boa Vista/RR, Fortaleza/CE, Santa Catarina/SC, Porto Velho/RO"),
   ],
 };
 
@@ -77,7 +77,7 @@ export const supportCities = (support: string) => support.split(",").map((c) => 
 const isEmail = (value: string) => /^[^\s@<>"',;?&]+@[^\s@<>"',;?&]+\.[a-z]{2,}$/i.test(value);
 
 /** Só endereços https completos: nada de "javascript:" ou usuário e senha no link. */
-function isWebLink(value: string) {
+export function isWebLink(value: string) {
   try {
     const url = new URL(value);
     return url.protocol === "https:" && url.hostname.includes(".") && !url.username && !url.password && !/\s/.test(value);

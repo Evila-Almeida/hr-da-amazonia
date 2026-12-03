@@ -132,6 +132,23 @@ export async function saveSettings(_: FormState, form: FormData): Promise<FormSt
   return { success: "Salvo. O site já mostra os novos dados.", stamp: Date.now() };
 }
 
+/* ───────── empresas parceiras ───────── */
+
+export async function savePartners(_: FormState, form: FormData): Promise<FormState> {
+  let data: unknown;
+  try {
+    data = JSON.parse(String(form.get("data") ?? "").slice(0, 30_000));
+  } catch {
+    return { error: "Não foi possível ler os dados. Recarregue a página.", stamp: Date.now() };
+  }
+  const result = await api<{ data: { visible: boolean } }>("/content/partners", { method: "PUT", body: { data, version: String(form.get("version") ?? "") || null } });
+  if (!result.ok) return failure(result);
+  refresh();
+  // o menu de todas as páginas muda quando a página aparece ou some
+  revalidatePath("/", "layout");
+  return { success: result.data.data.visible ? "Salvo. A página está visível no site." : "Salvo. A página continua oculta no site.", stamp: Date.now() };
+}
+
 /* ───────── textos e números ───────── */
 
 export async function saveTexts(_: FormState, form: FormData): Promise<FormState> {

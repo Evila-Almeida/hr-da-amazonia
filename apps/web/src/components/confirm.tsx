@@ -6,7 +6,7 @@ import { createContext, useCallback, useContext, useEffect, useId, useRef, useSt
 
 export type ConfirmOptions = { title: string; message: string; action: string };
 
-type Request = ConfirmOptions & { button: HTMLButtonElement };
+type Request = ConfirmOptions & { button: HTMLButtonElement; onConfirm?: () => void };
 
 const ConfirmContext = createContext<((request: Request) => void) | null>(null);
 
@@ -63,7 +63,8 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
     if (!current) return;
     pending.current = null;
     setRequest(null);
-    if (confirmed) current.button.form?.requestSubmit(current.button);
+    if (confirmed && current.onConfirm) current.onConfirm();
+    else if (confirmed) current.button.form?.requestSubmit(current.button);
     else current.button.focus();
   };
 
@@ -82,6 +83,16 @@ export function useConfirmSubmit() {
   return (options: ConfirmOptions) => (event: MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
     ask({ ...options, button: event.currentTarget });
+  };
+}
+
+/** Para o onClick de um botão comum: só roda `onConfirm` se a pessoa confirmar. */
+export function useConfirmAction() {
+  const ask = useContext(ConfirmContext);
+  if (!ask) throw new Error("useConfirmAction precisa estar dentro de ConfirmProvider.");
+  return (options: ConfirmOptions, onConfirm: () => void) => (event: MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    ask({ ...options, button: event.currentTarget, onConfirm });
   };
 }
 

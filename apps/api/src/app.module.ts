@@ -8,7 +8,8 @@ import { AuthService } from "./auth/auth.service.js";
 import { SessionGuard } from "./auth/session.guard.js";
 import { SessionService } from "./auth/session.service.js";
 import { CoreModule } from "./common/core.module.js";
-import { ContentController, PublicContentController, SettingsController, SiteContentController, TextsController } from "./content/content.controller.js";
+import { ContentController, PartnersController, PublicContentController, SettingsController, SiteContentController, TextsController } from "./content/content.controller.js";
+import { PartnersService } from "./content/partners.service.js";
 import { ContentService } from "./content/content.service.js";
 import { SettingsService } from "./content/settings.service.js";
 import { SiteService } from "./content/site.service.js";
@@ -27,9 +28,9 @@ import { UsersService } from "./users/users.service.js";
 
 @Module({
   imports: [CoreModule],
-  controllers: [HealthController, AuthController, UsersController, AuditController, FormsController, ContentController, SiteContentController, SettingsController, PublicContentController, CargoController, TrackingController, TextsController, FleetController, PermissionsController],
+  controllers: [HealthController, AuthController, UsersController, AuditController, FormsController, ContentController, SiteContentController, SettingsController, PublicContentController, CargoController, TrackingController, TextsController, FleetController, PermissionsController, PartnersController],
   providers: [
-    AuthService, SessionService, UsersService, CaptchaService, FormsService, ContentService, SiteService, SettingsService, CargoService, TextsService, FleetService, PermissionsService,
+    AuthService, SessionService, UsersService, CaptchaService, FormsService, ContentService, SiteService, SettingsService, CargoService, TextsService, FleetService, PermissionsService, PartnersService,
     // a ordem importa: primeiro a chave interna, depois a sessão
     { provide: APP_GUARD, useClass: InternalKeyGuard },
     { provide: APP_GUARD, useClass: SessionGuard },

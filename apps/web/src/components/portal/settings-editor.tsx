@@ -127,7 +127,6 @@ export function SettingsEditor({ initial, version }: { initial: SettingsResponse
         <TextField label="Frase de boas-vindas (topo da página inicial)" maxLength={160} value={data.welcome} error={errors.welcome} onChange={(e) => change({ welcome: e.target.value })} />
         <TextField label="E-mail de contato" type="email" maxLength={120} value={data.email} error={errors.email} onChange={(e) => change({ email: e.target.value })} />
         <Area label="Endereço (aparece no rodapé)" value={data.address} error={errors.address} hint="Até 4 linhas." onChange={(address) => change({ address })} />
-        <TextField label="Link do rastreamento antigo (AMS)" type="url" maxLength={500} value={data.trackingUrl} error={errors.trackingUrl} onChange={(e) => change({ trackingUrl: e.target.value })} />
       </section>
 
       {List("phones", "Telefones", "Aparecem no rodapé e no Fale Conosco.", "telefone", { label: "", number: "" }, (i) => (

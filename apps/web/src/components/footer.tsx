@@ -2,16 +2,16 @@ import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { addressLines, socialNetworks, telHref, type SiteSettings } from "@hr/shared";
-import { company, nav } from "@/lib/content";
+import { company, type NavItem } from "@/lib/content";
 import { FooterCta } from "./footer-cta";
 import { BrandIcon } from "./icons";
 import { Marquee, Reveal } from "./motion";
 
-export function Footer({ settings }: { settings: SiteSettings }) {
+export function Footer({ settings, nav }: { settings: SiteSettings; nav: NavItem[] }) {
   return (
     <footer className="relative overflow-hidden bg-night text-white">
       <Marquee speed={1.8} className="border-y border-white/10 bg-brand py-5">
-        {["Transporte rodo-fluvial", "Cabotagem", "Armazenagem", "Cargas perigosas", "Entrega programada"].map((t) => (
+        {["Transporte rodo-fluvial", "Cabotagem", "Armazenagem", "Transporte multimodal", "Entrega programada"].map((t) => (
           <span key={t} className="flex items-center font-display text-3xl font-extrabold uppercase sm:text-5xl">
             <span className="px-8">{t}</span>
             <span className="size-3 rotate-45 bg-leaf" />

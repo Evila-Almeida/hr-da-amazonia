@@ -1,7 +1,7 @@
 /* Contratos e constantes do portal, usados pelo site e pela API. */
-export type Role = "admin" | "marketing" | "operacao" | "colaborador";
+export type Role = "admin" | "marketing" | "colaborador";
 
-export const roleLabels: Record<Role, string> = { admin: "Administrador", marketing: "Marketing", operacao: "Operação", colaborador: "Colaborador" };
+export const roleLabels: Record<Role, string> = { admin: "Administrador", marketing: "Marketing", colaborador: "Colaborador" };
 export const roles = Object.keys(roleLabels) as Role[];
 export const sectors = ["Administrativo", "Comercial", "Operações", "Armazém", "Frota", "Financeiro", "Recursos Humanos", "TI", "Diretoria"];
 
@@ -30,6 +30,7 @@ export const eventLabels: Record<string, string> = {
   imagem_removida: "Removeu uma imagem",
   contatos_editados: "Alterou contatos e redes do site",
   textos_editados: "Alterou textos e números do site",
+  parceiros_editados: "Alterou a página de empresas parceiras",
   permissoes_editadas: "Alterou as permissões dos perfis",
   veiculo_criado: "Cadastrou um veículo",
   veiculo_editado: "Editou um veículo",
