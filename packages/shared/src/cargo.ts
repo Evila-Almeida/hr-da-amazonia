@@ -1,5 +1,5 @@
 /* Acompanhamento de cargas: etapas, modais e regras usadas pelo site e pela API. */
-import { isValidCnpj } from "./forms.js";
+import { isValidCnpj, isValidCpf } from "./forms.js";
 
 export const cargoStages = {
   aguardando_coleta: "Aguardando coleta",
@@ -73,17 +73,6 @@ export function normalizeCargoCode(input: string) {
 }
 
 export const normalizeDocument = (input: string) => input.toUpperCase().replace(/[.\-/\s]/g, "");
-
-export function isValidCpf(input: string) {
-  const c = normalizeDocument(input);
-  if (!/^\d{11}$/.test(c) || /^(\d)\1{10}$/.test(c)) return false;
-  const digit = (length: number) => {
-    let sum = 0;
-    for (let i = 0; i < length; i++) sum += Number(c[i]) * (length + 1 - i);
-    return ((sum * 10) % 11) % 10;
-  };
-  return digit(9) === Number(c[9]) && digit(10) === Number(c[10]);
-}
 
 export const isValidDocument = (input: string) => isValidCpf(input) || isValidCnpj(input);
 

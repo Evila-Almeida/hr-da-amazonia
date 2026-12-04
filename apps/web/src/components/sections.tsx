@@ -9,6 +9,7 @@ import type { SiteTexts } from "@hr/shared";
 import { solutions } from "@/lib/content";
 import type { SitePhoto } from "@/lib/site-types";
 import { Counter, EASE, Marquee, Reveal, SplitText, Tilt } from "./motion";
+import { protectBrand, useTranslated } from "./use-translated";
 
 export function Solutions() {
   return (
@@ -74,7 +75,10 @@ function Word({ children, progress, range }: { children: string; progress: Motio
 export function ScrollText({ text, className = "" }: { text: string; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.9", "end 0.55"] });
+  const translated = useTranslated();
   const words = text.split(" ");
+  // traduzido: frase inteira, senão o Google traduz palavra por palavra
+  if (translated) return <p ref={ref} className={className}>{protectBrand(text)}</p>;
   return (
     <p ref={ref} className={className}>
       <span className="sr-only">{text}</span>

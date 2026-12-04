@@ -64,7 +64,7 @@ export function Principles({ mission, vision, values }: Props) {
   return (
     <section aria-labelledby="principios" className="wrap py-24">
       <motion.div className="max-w-3xl" initial={reduce ? false : { opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: EASE }}>
-        <h2 id="principios" className="display text-5xl sm:text-7xl">O que nos <span className="text-brand">move</span></h2>      </motion.div>
+        <h2 id="principios" className="display text-5xl sm:text-7xl">O que nos <span className="text-brand">move</span>?</h2>      </motion.div>
 
       <div className="mt-12 grid gap-5 lg:grid-cols-2">
         <Card n="01" dark className="bg-night text-white">

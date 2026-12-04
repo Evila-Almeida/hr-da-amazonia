@@ -7,6 +7,7 @@ import Image from "next/image";
 import { Fragment, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { useReady } from "./providers";
 import { useReduced } from "./use-reduced";
+import { protectBrand, useTranslated } from "./use-translated";
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -17,7 +18,10 @@ export function SplitText({
   const ready = useReady();
   const ref = useRef<HTMLHeadingElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.2 });
+  const translated = useTranslated();
   const Tag = as;
+  // traduzido: frase inteira (palavra por palavra o Google traduz cada uma sozinha)
+  if (translated) return <Tag ref={ref} className={className}>{protectBrand(text)}</Tag>;
   return (
     <Tag ref={ref} className={className}>
       <span className="sr-only">{text}</span>
@@ -127,7 +131,8 @@ export function Counter({ value, prefix = "", suffix = "", plain = false }: { va
   const number = (v: number) => `${prefix}${plain ? v : v.toLocaleString("pt-BR")}`;
   const format = (v: number) => `${number(v)}${suffix}`;
   return (
-    <span ref={ref} className="whitespace-nowrap tabular-nums">
+    // números não se traduzem, e o tradutor congelaria a contagem em "+0"
+    <span ref={ref} translate="no" className="notranslate whitespace-nowrap tabular-nums">
       {/* unidade (ex.: " m²") menor, para o número caber numa linha só */}
       <span aria-hidden>{number(n)}{suffix && <span className="text-[0.6em]">{suffix}</span>}</span>
       <span className="sr-only">{format(value)}</span>

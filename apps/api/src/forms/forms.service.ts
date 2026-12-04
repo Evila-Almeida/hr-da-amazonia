@@ -55,7 +55,8 @@ export class FormsService {
       try {
         await this.mail.send({
           to: (kind === "cotacao" ? process.env.MAIL_TO_COTACAO : process.env.MAIL_TO_CONTATO) || "comercial@hr.log.br",
-          replyTo: text("email"),
+          // e-mail é opcional na cotação: sem ele, a resposta vai pelo telefone
+          replyTo: text("email") || undefined,
           subject: `[Site] ${title}: ${detail}`.replace(/[\r\n]+/g, " "),
           text: lines.join("\n"),
           attachments: attachment ? [{ filename, content: attachment.buffer }] : [],

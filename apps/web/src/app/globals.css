@@ -16,6 +16,9 @@
 }
 
 @layer base {
+  /* site público em 90%: as medidas são em rem, então textos, espaços e componentes diminuem juntos.
+     O portal e o login (sem o <main data-site>) continuam em 100%. */
+  html:has(main[data-site]) { font-size: 90%; }
   body { @apply bg-paper font-sans text-ink antialiased; overflow-x: clip; }
   main { overflow-x: clip; }
   ::selection { @apply bg-leaf text-night; }

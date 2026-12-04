@@ -14,7 +14,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <Providers>
       <Header settings={settings} nav={menu} />
-      <main id="conteudo">{children}</main>
+      <main id="conteudo" data-site>{children}</main>
       <Footer settings={settings} nav={menu} />
       <WhatsApp contacts={settings.whatsapp} />
     </Providers>

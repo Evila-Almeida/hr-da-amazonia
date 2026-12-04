@@ -8,7 +8,7 @@ export type Field = {
   type?: "text" | "email" | "tel" | "number" | "textarea" | "select" | "file";
   required?: boolean;
   options?: string[];
-  mask?: "cnpj" | "phone";
+  mask?: "cnpj" | "documento" | "phone";
   autoComplete?: string;
   full?: boolean;
 };
@@ -30,14 +30,11 @@ export const forms = {
   cotacao: [
     { name: "nome", label: "Nome", required: true, autoComplete: "name" },
     { name: "empresa", label: "Empresa", required: true, autoComplete: "organization" },
-    { name: "cnpj", label: "CNPJ", required: true, mask: "cnpj" },
+    { name: "cnpj", label: "CNPJ ou CPF", mask: "documento" },
     { name: "telefone", label: "Telefone", type: "tel", required: true, mask: "phone", autoComplete: "tel" },
-    { name: "email", label: "E-Mail", type: "email", required: true, autoComplete: "email", full: true },
+    { name: "email", label: "E-Mail", type: "email", autoComplete: "email", full: true },
     { name: "origem", label: "Origem da Carga", required: true },
     { name: "destino", label: "Destino da carga", required: true },
-    { name: "dimensoes", label: "Dimensões (comp. x larg. x altura)", required: true },
-    { name: "peso", label: "Peso (em Kg)", type: "number", required: true },
-    { name: "valor", label: "Valor da Carga", full: true },
     attachment,
     { name: "mensagem", label: "Mensagem", type: "textarea", full: true },
   ],
@@ -58,6 +55,18 @@ export function isValidCnpj(input: string) {
   return digit(12) === Number(c[12]) && digit(13) === Number(c[13]);
 }
 
+/** CPF com os dois dígitos verificadores. */
+export function isValidCpf(input: string) {
+  const c = input.replace(/[.\-/\s]/g, "");
+  if (!/^\d{11}$/.test(c) || /^(\d)\1{10}$/.test(c)) return false;
+  const digit = (length: number) => {
+    let sum = 0;
+    for (let i = 0; i < length; i++) sum += Number(c[i]) * (length + 1 - i);
+    return ((sum * 10) % 11) % 10;
+  };
+  return digit(9) === Number(c[9]) && digit(10) === Number(c[10]);
+}
+
 export function validateField(field: Field, value: string): string | null {
   const v = value.trim();
   if (!v) return field.required ? "Campo obrigatório." : null;
@@ -65,6 +74,7 @@ export function validateField(field: Field, value: string): string | null {
   if (field.type === "email" && !/^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]{2,}$/.test(v)) return "E-mail inválido.";
   if (field.mask === "phone" && !/^\d{10,11}$/.test(v.replace(/\D/g, ""))) return "Informe o telefone com DDD.";
   if (field.mask === "cnpj" && !isValidCnpj(v)) return "CNPJ inválido.";
+  if (field.mask === "documento" && !isValidCpf(v) && !isValidCnpj(v)) return "CNPJ ou CPF inválido.";
   if (field.type === "number" && !(Number(v) > 0)) return "Informe um número maior que zero.";
   if (field.options && !field.options.includes(v)) return "Selecione uma opção.";
   return null;
@@ -78,6 +88,12 @@ export function validateFile(file: { name: string; size: number }): string | nul
 }
 
 export function applyMask(mask: Field["mask"], value: string) {
+  // até 11 números é CPF; a partir daí (ou com letras, no CNPJ novo), CNPJ
+  if (mask === "documento") {
+    const raw = value.toUpperCase().replace(/[^0-9A-Z]/g, "").slice(0, 14);
+    if (raw.length <= 11 && /^\d*$/.test(raw)) return raw.replace(/^(\d{3})(\d)/, "$1.$2").replace(/^(\d{3}\.\d{3})(\d)/, "$1.$2").replace(/^(\d{3}\.\d{3}\.\d{3})(\d)/, "$1-$2");
+    return applyMask("cnpj", raw);
+  }
   if (mask === "cnpj") {
     const c = value.toUpperCase().replace(/[^0-9A-Z]/g, "").slice(0, 14);
     return c.replace(/^(.{2})(.)/, "$1.$2").replace(/^(.{6})(.)/, "$1.$2").replace(/^(.{10})(.)/, "$1/$2").replace(/^(.{15})(.)/, "$1-$2");

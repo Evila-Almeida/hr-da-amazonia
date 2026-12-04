@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ArrowUpRight, ChevronDown, Lock, Mail, PackageSearch } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,6 +11,7 @@ import { company, trackingPortalUrl, type NavItem, type NavLink } from "@/lib/co
 import { BrandIcon } from "./icons";
 import { Magnetic } from "./motion";
 import { Translate } from "./translate";
+import { protectBrand } from "./use-translated";
 
 function Anchor({ link, className, children, onClick }: { link: NavLink; className?: string; children: React.ReactNode; onClick?: () => void }) {
   return link.external ? (
@@ -77,10 +78,7 @@ export function Header({ settings, nav }: { settings: SiteSettings; nav: NavItem
               <a href={trackingPortalUrl} className="hidden items-center gap-1.5 font-bold hover:text-leaf sm:flex">
                 <PackageSearch className="size-3.5" aria-hidden /> Acompanhe sua carga
               </a>
-              {/* <a>: recarrega a página, e o script do tradutor não acompanha até o login */}
-              <a href="/login" className="hidden items-center gap-1.5 font-bold hover:text-leaf sm:flex">
-                <Lock className="size-3.5" aria-hidden /> Área do Colaborador
-              </a>
+              {/* a Área do Colaborador fica no rodapé (e no menu do celular) */}
               <Translate />
             </div>
           </div>
@@ -120,29 +118,31 @@ export function Header({ settings, nav }: { settings: SiteSettings; nav: NavItem
                         <ChevronDown className={`relative size-3.5 transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} aria-hidden />
                       </button>
                     )}
-                    <AnimatePresence>
-                      {"children" in item && expanded && (
-                        <motion.div
-                          className="absolute left-1/2 top-full w-80 -translate-x-1/2 pt-4"
-                          initial={{ opacity: 0, y: 24, rotateX: -35, scale: 0.9 }}
-                          animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: 12, scale: 0.95, transition: { duration: 0.18 } }}
-                          transition={{ type: "spring", stiffness: 300, damping: 24 }}
-                          style={{ transformOrigin: "top", transformPerspective: 900 }}
-                        >
-                          <motion.ul className="rounded-3xl bg-night p-3 text-white shadow-2xl" initial="hidden" animate="show" transition={{ staggerChildren: 0.045 }}>
-                            {item.children.map((child) => (
-                              <motion.li key={child.href} variants={{ hidden: { opacity: 0, x: -24 }, show: { opacity: 1, x: 0 } }}>
-                                <Anchor link={child} onClick={() => setOpen(null)} className={`group/item flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-brand ${child.href === pathname ? "text-leaf" : ""}`}>
-                                  <span className="transition-transform duration-300 group-hover/item:translate-x-1.5">{child.label}</span>
-                                  <ArrowUpRight className="size-4 -translate-x-2 opacity-0 transition group-hover/item:translate-x-0 group-hover/item:opacity-100" aria-hidden />
-                                </Anchor>
-                              </motion.li>
-                            ))}
-                          </motion.ul>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    {/* fica sempre na página, só escondido: assim o Google Tradutor traduz os itens ao carregar */}
+                    {"children" in item && (
+                      <motion.div
+                        className="absolute left-1/2 top-full w-80 -translate-x-1/2 pt-4"
+                        initial={false}
+                        animate={expanded ? "open" : "closed"}
+                        inert={!expanded}
+                        variants={{
+                          open: { opacity: 1, y: 0, rotateX: 0, scale: 1, visibility: "visible", transition: { type: "spring", stiffness: 300, damping: 24 } },
+                          closed: { opacity: 0, y: 12, rotateX: -20, scale: 0.95, transition: { duration: 0.18 }, transitionEnd: { visibility: "hidden" } },
+                        }}
+                        style={{ transformOrigin: "top", transformPerspective: 900, visibility: "hidden" }}
+                      >
+                        <motion.ul className="rounded-3xl bg-night p-3 text-white shadow-2xl" variants={{ open: { transition: { staggerChildren: 0.045 } } }}>
+                          {item.children.map((child) => (
+                            <motion.li key={child.href} variants={{ closed: { opacity: 0, x: -24 }, open: { opacity: 1, x: 0 } }}>
+                              <Anchor link={child} onClick={() => setOpen(null)} className={`group/item flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-brand ${child.href === pathname ? "text-leaf" : ""}`}>
+                                <span className="transition-transform duration-300 group-hover/item:translate-x-1.5">{protectBrand(child.label)}</span>
+                                <ArrowUpRight className="size-4 -translate-x-2 opacity-0 transition group-hover/item:translate-x-0 group-hover/item:opacity-100" aria-hidden />
+                              </Anchor>
+                            </motion.li>
+                          ))}
+                        </motion.ul>
+                      </motion.div>
+                    )}
                   </li>
                 );
               })}
@@ -164,19 +164,23 @@ export function Header({ settings, nav }: { settings: SiteSettings; nav: NavItem
         </div>
       </motion.header>
 
-      <AnimatePresence>
-        {menu && (
-          <motion.div
-            data-lenis-prevent
-            className="grid-lines fixed inset-0 z-40 overflow-y-auto bg-night px-6 pb-16 pt-36 text-white lg:hidden"
-            initial={{ clipPath: "circle(0% at 92% 80px)" }}
-            animate={{ clipPath: "circle(160% at 92% 80px)" }}
-            exit={{ clipPath: "circle(0% at 92% 80px)" }}
-            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-          >
-            <motion.div initial="hidden" animate="show" transition={{ staggerChildren: 0.09, delayChildren: 0.25 }} className="space-y-8">
+      {/* sempre na página (escondido quando fechado), para o Google Tradutor traduzir junto com o resto */}
+      <motion.div
+        data-lenis-prevent
+        className="grid-lines fixed inset-0 z-40 overflow-y-auto bg-night px-6 pb-16 pt-36 text-white lg:hidden"
+        initial={false}
+        animate={menu ? "open" : "closed"}
+        inert={!menu}
+        aria-hidden={!menu}
+        variants={{
+          open: { clipPath: "circle(160% at 92% 80px)", visibility: "visible", transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] } },
+          closed: { clipPath: "circle(0% at 92% 80px)", transition: { duration: 0.6, ease: [0.76, 0, 0.24, 1] }, transitionEnd: { visibility: "hidden" } },
+        }}
+        style={{ clipPath: "circle(0% at 92% 80px)", visibility: "hidden" }}
+      >
+            <motion.div variants={{ open: { transition: { staggerChildren: 0.09, delayChildren: 0.25 } } }} className="space-y-8">
               {[...nav, { label: "Cotação Online", href: "/cotacao-online" }].map((item) => (
-                <motion.div key={item.label} variants={{ hidden: { opacity: 0, x: -60, rotate: -4 }, show: { opacity: 1, x: 0, rotate: 0 } }}>
+                <motion.div key={item.label} variants={{ closed: { opacity: 0, x: -60, rotate: -4 }, open: { opacity: 1, x: 0, rotate: 0 } }}>
                   {"href" in item ? (
                     <Link href={item.href} onClick={() => setMenu(false)} className="font-display text-3xl font-extrabold">{item.label}</Link>
                   ) : (
@@ -184,7 +188,7 @@ export function Header({ settings, nav }: { settings: SiteSettings; nav: NavItem
                       <p className="eyebrow mb-3 text-leaf">{item.label}</p>
                       <ul className="space-y-2.5">
                         {item.children.map((c) => (
-                          <li key={c.href}><Anchor link={c} onClick={() => setMenu(false)} className="text-lg font-semibold text-white/85">{c.label}</Anchor></li>
+                          <li key={c.href}><Anchor link={c} onClick={() => setMenu(false)} className="text-lg font-semibold text-white/85">{protectBrand(c.label)}</Anchor></li>
                         ))}
                       </ul>
                     </>
@@ -196,9 +200,7 @@ export function Header({ settings, nav }: { settings: SiteSettings; nav: NavItem
               </a>
               <Translate />
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </motion.div>
     </>
   );
 }

@@ -1,4 +1,5 @@
-import { ArrowRight, CloudRain, MapPinned, Ship, Warehouse, Waves, type LucideIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { ChallengeCards } from "@/components/challenge-cards";
 import Link from "next/link";
 import { Gallery } from "@/components/gallery";
 import { Reveal, SplitText } from "@/components/motion";
@@ -18,28 +19,6 @@ export async function generateMetadata() {
 export const dynamic = "force-dynamic";
 
 const FOUNDED = 1997;
-
-/* O que torna a logística da região diferente, e como a HR responde. Conteúdo exclusivo desta página. */
-const challenges: { Icon: LucideIcon; Answer: LucideIcon; problem: string; detail: string; answer: string }[] = [
-  {
-    Icon: Waves, Answer: Ship,
-    problem: "Os rios são as estradas",
-    detail: "Boa parte das cargas que entram e saem de Manaus percorre trechos fluviais, com prazos que dependem do rio.",
-    answer: "Balsas próprias e mais de 20 anos operando o rodo-fluvial sob uma única gestão.",
-  },
-  {
-    Icon: MapPinned, Answer: Warehouse,
-    problem: "Longe dos grandes centros",
-    detail: "Milhares de quilômetros separam o Polo Industrial de Manaus dos fornecedores e consumidores do Sul e do Sudeste.",
-    answer: "Unidades em Guarulhos, Goiânia, Belém e Codó que funcionam como entrepostos no caminho da carga.",
-  },
-  {
-    Icon: CloudRain, Answer: Warehouse,
-    problem: "Chuva, calor e umidade",
-    detail: "O clima equatorial exige cuidado redobrado com embalagens, armazenagem e tempo de exposição das cargas.",
-    answer: "Galpões cobertos, balsa com armazém coberto e manuseio planejado em cada transbordo.",
-  },
-];
 
 export default async function QuemSomos() {
   const [site, { about }, settings] = await Promise.all([getSiteContent(), getTexts(), getSettings()]);
@@ -80,27 +59,7 @@ export default async function QuemSomos() {
             </div>
             <p className="max-w-sm text-white/65">Operar a partir de Manaus pede soluções que não existem em outras regiões do país. Foi para isso que a HR nasceu.</p>
           </div>
-          <ol className="mt-14 grid gap-5 lg:grid-cols-3">
-            {challenges.map((c, i) => (
-              <li key={c.problem}>
-                <Reveal delay={i * 0.12} className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03]">
-                  <div className="p-7">
-                    <div className="flex items-center justify-between">
-                      <span className="grid size-12 place-items-center rounded-2xl bg-white/10 text-white"><c.Icon className="size-6" aria-hidden /></span>
-                      <span className="font-display text-5xl font-extrabold text-white/10">0{i + 1}</span>
-                    </div>
-                    <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.2em] text-white/45">O desafio</p>
-                    <h3 className="mt-2 text-2xl font-extrabold">{c.problem}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-white/65">{c.detail}</p>
-                  </div>
-                  <div className="mt-auto border-t border-white/10 bg-leaf p-7 text-night transition-colors duration-500 group-hover:bg-white">
-                    <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.2em]"><c.Answer className="size-4" aria-hidden /> A resposta da HR</p>
-                    <p className="mt-2 font-semibold leading-snug">{c.answer}</p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
+          <ChallengeCards />
         </div>
       </section>
 

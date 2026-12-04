@@ -51,7 +51,7 @@ export function Barges() {
                     className="object-cover transition duration-1000 hover:scale-105"
                   />
                 </div>
-                {!single && <figcaption className="mt-4 font-display text-2xl font-extrabold">Balsa {b.name}</figcaption>}
+                {!single && <figcaption className="mt-5 font-display text-3xl font-extrabold sm:text-4xl lg:text-5xl">Balsa <span className="text-leaf">{b.name}</span></figcaption>}
               </figure>
             </Reveal>
           ))}

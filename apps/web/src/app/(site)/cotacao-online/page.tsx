@@ -9,7 +9,7 @@ const intro = "Solicite uma Cotação Online sem compromisso. Veja como é rápi
 export const metadata: Metadata = pageMeta({ title: "Cotação Online", description: intro, path: "/cotacao-online" });
 
 const steps = [
-  ["Preencha", "Conte origem, destino, dimensões e peso da carga."],
+  ["Preencha", "Conte quem você é, a origem e o destino da carga."],
   ["Analisamos", "Nossa equipe avalia a melhor solução logística."],
   ["Retornamos", "Entramos em contato com você, sem compromisso."],
 ];
