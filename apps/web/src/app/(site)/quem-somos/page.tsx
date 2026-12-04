@@ -70,7 +70,7 @@ export default async function QuemSomos() {
             <p className="eyebrow text-brand-deep">Por dentro da matriz</p>
             <h2 id="matriz" className="display mt-3 text-4xl sm:text-6xl">Mais de 42.000 m² em Manaus</h2>
           </div>
-          <p className="max-w-sm text-ink/65">Clique nos pontos da foto para conhecer cada área da nossa estrutura própria, cercada pela floresta.</p>
+          <p className="max-w-sm text-ink/65">Toque ou clique nos pontos da foto para conhecer cada área da nossa estrutura própria, cercada pela floresta.</p>
         </div>
         <SedeTour />
       </section>
